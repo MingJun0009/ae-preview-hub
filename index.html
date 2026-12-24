@@ -9,7 +9,7 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') || 'light dark';
     } catch (e) {}
   </script>
-  <title>视频预览中心 · 2027 婚礼开场终版置顶 &amp; AE 近期预览合集</title>
+  <title>内容预览中心 · 轻趣小站捏捏小游戏置顶 &amp; AE 近期预览合集</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -265,12 +265,43 @@
       aspect-ratio: 16 / 9;
     }
 
-    .phone-stage video {
+    .phone-stage video,
+    .phone-stage iframe {
       width: 100%;
       height: 100%;
       display: block;
+      border: 0;
+    }
+
+    .phone-stage video {
       object-fit: contain;
       background: #06080e;
+    }
+
+    .phone-stage iframe {
+      background: #fff6f8;
+    }
+
+    .card-media img.card-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-play-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 113, 227, 0.92);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 650;
+      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.35);
+      pointer-events: none;
     }
 
     .player-toolbar {
@@ -734,8 +765,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">视频预览中心 · 婚礼开场精修置顶</h1>
-          <p class="brand-sub">置顶展示 2027 陈明钧 囍 刘付晓媚 剪映精修导出 1080P 60 帧终版 · 公开直链免登录播放</p>
+          <h1 class="brand-title">预览中心 · 轻趣小站捏捏小游戏置顶</h1>
+          <p class="brand-sub">置顶展示 轻趣小站 · 软萌捏捏乐（单文件 HTML5 互动小游戏 · 手机/桌面直玩）· 公开直链免登录</p>
         </div>
       </div>
 
@@ -745,7 +776,7 @@
             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
             <path d="M10 9l5 3-5 3V9z"></path>
           </svg>
-          <span id="navStatsText">10 支视频 · 349.98 MB</span>
+          <span id="navStatsText">11 项预览 · 1 款小游戏 · 10 支视频</span>
         </span>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
           <span class="theme-opt-dark">
@@ -770,6 +801,12 @@
       <section class="hero-theater glass-island" id="heroTheater" aria-label="主播放器">
         <div class="stage-col">
           <div class="phone-stage">
+            <iframe
+              id="heroFrame"
+              title="轻趣小站 · 软萌捏捏乐（互动试玩）"
+              src="games/douyin-squishy-game.html?v=2026-12-25%2000%3A35"
+              loading="eager"
+            ></iframe>
             <video
               id="heroVideo"
               controls
@@ -779,9 +816,10 @@
               preload="metadata"
               poster="posters/00-wedding-2027-orig-249-ai60fps.jpg"
               src="videos/00-wedding-2027-orig-249-ai60fps.mp4?v=2026-12-24%2023%3A24"
+              style="display:none"
             ></video>
           </div>
-          <div class="player-toolbar">
+          <div class="player-toolbar" id="playerToolbar" style="display:none">
             <div class="speed-group" role="group" aria-label="播放倍速">
               <button class="chip-btn" type="button" data-rate="0.5">0.5x</button>
               <button class="chip-btn active" type="button" data-rate="1">1.0x</button>
@@ -794,61 +832,61 @@
 
         <div class="detail-col">
           <div class="badge-row">
-            <span class="tag-pill" id="heroTag">婚礼大屏终版 · 剪映精修60帧导出</span>
-            <span class="tag-pill neutral" id="heroTime">2026-12-24 23:24</span>
+            <span class="tag-pill" id="heroTag">置顶 · 互动小游戏 · 单文件离线直玩</span>
+            <span class="tag-pill neutral" id="heroTime">2026-12-25 00:35</span>
           </div>
 
-          <h2 class="hero-title" id="heroTitle">陈明钧 囍 刘付晓媚 · 2027 婚礼开场终版 2:38 剪映精修导出 (AI超清60帧)</h2>
-          <p class="hero-filename" id="heroFilename">陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4</p>
+          <h2 class="hero-title" id="heroTitle">轻趣小站 · 软萌捏捏乐（抖音小站风单文件 HTML 小游戏）</h2>
+          <p class="hero-filename" id="heroFilename">douyin-squishy-game.html</p>
 
           <div class="meta-grid">
             <div class="meta-box">
-              <div class="meta-label">文件大小</div>
-              <div class="meta-value" id="heroSize">48.82 MB</div>
+              <div class="meta-label" id="heroMetaLabel1">文件大小</div>
+              <div class="meta-value" id="heroSize">0.11 MB</div>
             </div>
             <div class="meta-box">
-              <div class="meta-label">视频时长</div>
-              <div class="meta-value" id="heroDur">158.21 秒</div>
+              <div class="meta-label" id="heroMetaLabel2">内容类型</div>
+              <div class="meta-value" id="heroDur">单文件互动游戏</div>
             </div>
             <div class="meta-box">
-              <div class="meta-label">分辨率与帧率</div>
-              <div class="meta-value" id="heroRes">1920 × 1080 · 60fps</div>
+              <div class="meta-label" id="heroMetaLabel3">适配规格</div>
+              <div class="meta-value" id="heroRes">手机竖屏 + 桌面 · 60fps</div>
             </div>
             <div class="meta-box">
-              <div class="meta-label">视频 / 音频编码</div>
-              <div class="meta-value" id="heroCodec">H264 / AAC</div>
+              <div class="meta-label" id="heroMetaLabel4">渲染 / 音效</div>
+              <div class="meta-value" id="heroCodec">HTML5/SVG / WebAudio</div>
             </div>
           </div>
 
           <div class="action-row">
-            <a class="primary-btn" id="heroDownload" href="videos/00-wedding-2027-orig-249-ai60fps.mp4" download="陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4">
+            <a class="primary-btn" id="heroDirectLink" href="games/douyin-squishy-game.html" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              下载当前原片
-            </a>
-            <a class="secondary-btn" id="heroDirectLink" href="videos/00-wedding-2027-orig-249-ai60fps.mp4" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              新标签页打开 MP4
+              <span id="heroDirectLabel">新标签页直玩游戏</span>
+            </a>
+            <a class="secondary-btn" id="heroDownload" href="games/douyin-squishy-game.html" download="douyin-squishy-game.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="heroDownloadLabel">下载单文件 HTML</span>
             </a>
             <button class="secondary-btn" id="copyLinkBtn" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <span id="copyLinkLabel">复制当前视频定位链接</span>
+              <span id="copyLinkLabel">复制直达链接</span>
             </button>
           </div>
 
           <div class="playlist-panel">
             <div class="playlist-heading">
-              <span>全部预览播放列表（点击切换主屏）</span>
+              <span>全部预览列表（点击切换主屏）</span>
               <span>置顶最新 · 按时间倒序</span>
             </div>
             <div class="playlist-list" id="playlistList"></div>
@@ -858,8 +896,8 @@
 
       <!-- All Videos Grid -->
       <div class="section-head">
-        <h2 id="gridHeading">全部 10 支预览视频</h2>
-        <p>每张卡片均可直接点播；支持 H.264/AAC 原生流式播放与单文件直链下载</p>
+        <h2 id="gridHeading">全部 11 项预览内容</h2>
+        <p>置顶小游戏支持主屏试玩与独立直链直开；视频卡片支持 H.264/AAC 原生流式播放与单文件下载</p>
       </div>
 
       <section class="video-grid" id="videoGrid" aria-label="全部视频卡片列表"></section>
@@ -873,10 +911,30 @@
   <script>
     const FALLBACK_VIDEOS = [
       {
+        id: "00-douyin-squishy-game",
+        type: "html",
+        title: "轻趣小站 · 软萌捏捏乐（抖音小站风单文件 HTML 小游戏）",
+        tag: "置顶 · 互动小游戏 · 单文件离线直玩",
+        featured: true,
+        originalName: "douyin-squishy-game.html",
+        project: "scratch\\douyin-station-squishy",
+        pageUrl: "games/douyin-squishy-game.html",
+        videoUrl: "games/douyin-squishy-game.html",
+        posterUrl: "posters/00-douyin-squishy-game.jpg",
+        sizeMB: 0.11,
+        durationSec: 30.00,
+        width: 390,
+        height: 844,
+        fps: 60,
+        videoCodec: "HTML5/SVG",
+        audioCodec: "WebAudio",
+        modifiedAt: "2026-12-25 00:35"
+      },
+      {
         id: "00-wedding-2027-orig-249-ai60fps",
         title: "陈明钧 囍 刘付晓媚 · 2027 婚礼开场终版 2:38 剪映精修导出 (AI超清60帧)",
         tag: "婚礼大屏终版 · 剪映精修60帧导出",
-        featured: true,
+        featured: false,
         originalName: "陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4",
         project: "MyWork\\wedding-mingjun-xiaomei\\output",
         videoUrl: "videos/00-wedding-2027-orig-249-ai60fps.mp4",
@@ -1055,6 +1113,7 @@
     ];
 
     function normalizeVideo(raw) {
+      const isHtml = raw.type === 'html' || String(raw.pageUrl || raw.videoUrl || '').toLowerCase().endsWith('.html');
       const mbNum = typeof raw.sizeMB === 'number' ? raw.sizeMB : parseFloat(String(raw.sizeMB || '0'));
       const durNum = typeof raw.durationSec === 'number' ? raw.durationSec : parseFloat(String(raw.durationSec || '0'));
       const totalSec = Math.round(durNum);
@@ -1062,31 +1121,41 @@
       const ss = String(totalSec % 60).padStart(2, '0');
       return {
         ...raw,
+        isHtml,
+        targetUrl: raw.pageUrl || raw.videoUrl,
         sizeNum: mbNum,
         sizeLabel: `${mbNum.toFixed(2)} MB`,
-        durLabel: `${durNum.toFixed(2)} 秒`,
-        durShort: `${mm}:${ss}`,
+        durLabel: isHtml ? '单文件互动游戏' : `${durNum.toFixed(2)} 秒`,
+        durShort: isHtml ? '直玩' : `${mm}:${ss}`,
       };
     }
 
     const heroTheater = document.getElementById('heroTheater');
+    const heroFrame = document.getElementById('heroFrame');
     const heroVideo = document.getElementById('heroVideo');
+    const playerToolbar = document.getElementById('playerToolbar');
     const heroTag = document.getElementById('heroTag');
     const heroTime = document.getElementById('heroTime');
     const heroTitle = document.getElementById('heroTitle');
     const heroFilename = document.getElementById('heroFilename');
+    const heroMetaLabel2 = document.getElementById('heroMetaLabel2');
+    const heroMetaLabel3 = document.getElementById('heroMetaLabel3');
+    const heroMetaLabel4 = document.getElementById('heroMetaLabel4');
     const heroSize = document.getElementById('heroSize');
     const heroDur = document.getElementById('heroDur');
     const heroRes = document.getElementById('heroRes');
     const heroCodec = document.getElementById('heroCodec');
     const heroDownload = document.getElementById('heroDownload');
+    const heroDownloadLabel = document.getElementById('heroDownloadLabel');
     const heroDirectLink = document.getElementById('heroDirectLink');
+    const heroDirectLabel = document.getElementById('heroDirectLabel');
     const playlistList = document.getElementById('playlistList');
     const videoGrid = document.getElementById('videoGrid');
     const navStatsText = document.getElementById('navStatsText');
     const gridHeading = document.getElementById('gridHeading');
 
     let VIDEOS = FALLBACK_VIDEOS.map(normalizeVideo);
+    let currentItem = VIDEOS[0];
     let currentId = VIDEOS[0].id;
     let currentRate = 1;
 
@@ -1097,34 +1166,71 @@
     }
 
     function selectHero(videoObj, autoPlay = false) {
+      currentItem = videoObj;
       currentId = videoObj.id;
-      pauseOtherVideos(heroVideo);
-      const isLandscape = (videoObj.width || 0) > (videoObj.height || 0);
-      heroTheater.classList.toggle('is-landscape', isLandscape);
-      heroVideo.width = videoObj.width || 1920;
-      heroVideo.height = videoObj.height || 1080;
-
       const ver = encodeURIComponent(videoObj.modifiedAt || 'v18');
-      const bustedVideoUrl = `${videoObj.videoUrl}${videoObj.videoUrl.includes('?') ? '&' : '?'}v=${ver}`;
-      const bustedPosterUrl = `${videoObj.posterUrl}${videoObj.posterUrl.includes('?') ? '&' : '?'}v=${ver}`;
 
-      if (!heroVideo.getAttribute('src')?.endsWith(bustedVideoUrl)) {
-        heroVideo.poster = bustedPosterUrl;
-        heroVideo.src = bustedVideoUrl;
-        heroVideo.load();
+      if (videoObj.isHtml) {
+        pauseOtherVideos(null);
+        heroTheater.classList.remove('is-landscape');
+        heroVideo.style.display = 'none';
+        if (playerToolbar) playerToolbar.style.display = 'none';
+        heroFrame.style.display = 'block';
+        heroFrame.title = videoObj.title;
+        const bustedPageUrl = `${videoObj.targetUrl}${videoObj.targetUrl.includes('?') ? '&' : '?'}v=${ver}`;
+        if (!heroFrame.getAttribute('src')?.endsWith(bustedPageUrl)) {
+          heroFrame.src = bustedPageUrl;
+        }
+        heroMetaLabel2.textContent = '内容类型';
+        heroMetaLabel3.textContent = '适配规格';
+        heroMetaLabel4.textContent = '渲染 / 音效';
+        heroRes.textContent = `手机竖屏 + 桌面 · ${videoObj.fps}fps`;
+        heroDirectLabel.textContent = '新标签页直玩游戏';
+        heroDownloadLabel.textContent = '下载单文件 HTML';
+      } else {
+        pauseOtherVideos(heroVideo);
+        const isLandscape = (videoObj.width || 0) > (videoObj.height || 0);
+        heroTheater.classList.toggle('is-landscape', isLandscape);
+        heroFrame.style.display = 'none';
+        if (heroFrame.getAttribute('src') && heroFrame.getAttribute('src') !== 'about:blank') {
+          heroFrame.src = 'about:blank';
+        }
+        heroVideo.style.display = 'block';
+        if (playerToolbar) playerToolbar.style.display = '';
+        heroVideo.width = videoObj.width || 1920;
+        heroVideo.height = videoObj.height || 1080;
+
+        const bustedVideoUrl = `${videoObj.videoUrl}${videoObj.videoUrl.includes('?') ? '&' : '?'}v=${ver}`;
+        const bustedPosterUrl = `${videoObj.posterUrl}${videoObj.posterUrl.includes('?') ? '&' : '?'}v=${ver}`;
+
+        if (!heroVideo.getAttribute('src')?.endsWith(bustedVideoUrl)) {
+          heroVideo.poster = bustedPosterUrl;
+          heroVideo.src = bustedVideoUrl;
+          heroVideo.load();
+        }
+        heroVideo.playbackRate = currentRate;
+        heroMetaLabel2.textContent = '视频时长';
+        heroMetaLabel3.textContent = '分辨率与帧率';
+        heroMetaLabel4.textContent = '视频 / 音频编码';
+        heroRes.textContent = `${videoObj.width} × ${videoObj.height} · ${videoObj.fps}fps`;
+        heroDirectLabel.textContent = '新标签页打开 MP4';
+        heroDownloadLabel.textContent = '下载当前原片';
+
+        if (autoPlay) {
+          heroVideo.play().catch(() => {});
+        }
       }
-      heroVideo.playbackRate = currentRate;
+
       heroTag.textContent = videoObj.tag;
       heroTime.textContent = videoObj.modifiedAt;
       heroTitle.textContent = videoObj.title;
       heroFilename.textContent = videoObj.originalName;
       heroSize.textContent = videoObj.sizeLabel;
       heroDur.textContent = videoObj.durLabel;
-      heroRes.textContent = `${videoObj.width} × ${videoObj.height} · ${videoObj.fps}fps`;
       heroCodec.textContent = `${videoObj.videoCodec} / ${videoObj.audioCodec}`;
-      heroDownload.href = videoObj.videoUrl;
+      heroDownload.href = videoObj.targetUrl;
       heroDownload.setAttribute('download', videoObj.originalName);
-      heroDirectLink.href = videoObj.videoUrl;
+      heroDirectLink.href = videoObj.targetUrl;
 
       document.querySelectorAll('.playlist-item').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.id === videoObj.id);
@@ -1132,10 +1238,6 @@
 
       if (location.hash !== `#${videoObj.id}`) {
         history.replaceState(null, '', `#${videoObj.id}`);
-      }
-
-      if (autoPlay) {
-        heroVideo.play().catch(() => {});
       }
     }
 
@@ -1147,15 +1249,21 @@
         const [feat] = VIDEOS.splice(featIdx, 1);
         VIDEOS.unshift(feat);
       }
+      const htmlCount = VIDEOS.filter((v) => v.isHtml).length;
+      const vidCount = VIDEOS.length - htmlCount;
       const totalMB = VIDEOS.reduce((s, v) => s + (v.sizeNum || 0), 0);
-      if (navStatsText) navStatsText.textContent = `${VIDEOS.length} 支视频 · ${totalMB.toFixed(2)} MB`;
-      if (gridHeading) gridHeading.textContent = `全部 ${VIDEOS.length} 支预览视频`;
+      if (navStatsText) {
+        navStatsText.textContent = htmlCount > 0
+          ? `${VIDEOS.length} 项预览 · ${htmlCount} 款小游戏 · ${vidCount} 支视频`
+          : `${VIDEOS.length} 支视频 · ${totalMB.toFixed(2)} MB`;
+      }
+      if (gridHeading) gridHeading.textContent = `全部 ${VIDEOS.length} 项预览内容`;
 
       playlistList.innerHTML = '';
       videoGrid.innerHTML = '';
 
       VIDEOS.forEach((v, idx) => {
-        const isLandscape = (v.width || 0) > (v.height || 0);
+        const isLandscape = !v.isHtml && (v.width || 0) > (v.height || 0);
         const itemBtn = document.createElement('button');
         itemBtn.type = 'button';
         itemBtn.className = 'playlist-item' + (idx === 0 ? ' active' : '');
@@ -1164,9 +1272,9 @@
           <img class="playlist-thumb" src="${v.posterUrl}" alt="${v.title}" width="44" height="62" loading="${idx === 0 ? 'eager' : 'lazy'}">
           <div class="playlist-info">
             <div class="playlist-title">${v.title}</div>
-            <div class="playlist-meta">${v.sizeLabel} · ${v.modifiedAt}</div>
+            <div class="playlist-meta">${v.isHtml ? 'HTML5 单文件小游戏' : v.sizeLabel} · ${v.modifiedAt}</div>
           </div>
-          <span class="playlist-dur">${v.durShort}</span>
+          <span class="playlist-dur">${v.featured ? '置顶' : v.durShort}</span>
         `;
         itemBtn.addEventListener('click', () => {
           selectHero(v, true);
@@ -1177,50 +1285,89 @@
         const card = document.createElement('article');
         card.className = 'video-card glass-island';
         card.id = `card-${v.id}`;
-        card.innerHTML = `
-          <div class="card-media ${isLandscape ? 'is-landscape' : ''}">
-            <video
-              controls
-              playsinline
-              loading="lazy"
-              preload="none"
-              width="${v.width || 1080}"
-              height="${v.height || 1920}"
-              poster="${v.posterUrl}"
-              src="${v.videoUrl}"
-            ></video>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag-pill ${v.featured ? '' : 'neutral'}">${v.tag}</span>
-              <span class="spec-pill">${v.modifiedAt}</span>
+        if (v.isHtml) {
+          card.innerHTML = `
+            <a class="card-media" href="${v.targetUrl}" target="_blank" rel="noopener" aria-label="打开 ${v.title}">
+              <img class="card-poster-img" src="${v.posterUrl}" alt="${v.title}" width="${v.width || 390}" height="${v.height || 844}" loading="eager">
+              <span class="card-play-badge">置顶 · 互动直玩</span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="tag-pill ${v.featured ? '' : 'neutral'}">${v.tag}</span>
+                <span class="spec-pill">${v.modifiedAt}</span>
+              </div>
+              <h3 class="card-title">${v.title}</h3>
+              <p class="card-file">${v.originalName}</p>
+              <div class="card-specs">
+                <span class="spec-pill">${v.sizeLabel}</span>
+                <span class="spec-pill">离线单文件</span>
+                <span class="spec-pill">鼠标/触屏</span>
+                <span class="spec-pill">WebAudio</span>
+              </div>
+              <div class="card-actions">
+                <a class="card-btn primary" href="${v.targetUrl}" target="_blank" rel="noopener">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  独立直链游玩
+                </a>
+                <button type="button" class="card-btn" data-focus="${v.id}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  主屏试玩
+                </button>
+              </div>
             </div>
-            <h3 class="card-title">${v.title}</h3>
-            <p class="card-file">${v.originalName}</p>
-            <div class="card-specs">
-              <span class="spec-pill">${v.sizeLabel}</span>
-              <span class="spec-pill">${v.durLabel}</span>
-              <span class="spec-pill">${v.width}×${v.height}</span>
-              <span class="spec-pill">${v.fps}fps</span>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="card-media ${isLandscape ? 'is-landscape' : ''}">
+              <video
+                controls
+                playsinline
+                loading="lazy"
+                preload="none"
+                width="${v.width || 1080}"
+                height="${v.height || 1920}"
+                poster="${v.posterUrl}"
+                src="${v.videoUrl}"
+              ></video>
             </div>
-            <div class="card-actions">
-              <button type="button" class="card-btn primary" data-focus="${v.id}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-                在主屏播放
-              </button>
-              <a class="card-btn" href="${v.videoUrl}" download="${v.originalName}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                下载原片
-              </a>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="tag-pill ${v.featured ? '' : 'neutral'}">${v.tag}</span>
+                <span class="spec-pill">${v.modifiedAt}</span>
+              </div>
+              <h3 class="card-title">${v.title}</h3>
+              <p class="card-file">${v.originalName}</p>
+              <div class="card-specs">
+                <span class="spec-pill">${v.sizeLabel}</span>
+                <span class="spec-pill">${v.durLabel}</span>
+                <span class="spec-pill">${v.width}×${v.height}</span>
+                <span class="spec-pill">${v.fps}fps</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="card-btn primary" data-focus="${v.id}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  在主屏播放
+                </button>
+                <a class="card-btn" href="${v.videoUrl}" download="${v.originalName}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  下载原片
+                </a>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
         card.querySelector('[data-focus]').addEventListener('click', () => {
           selectHero(v, true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1240,7 +1387,7 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length) {
-          const sig = (arr) => arr.map((d) => `${d.id}|${d.title}|${d.tag}|${d.modifiedAt}|${d.sizeMB}`).join(';');
+          const sig = (arr) => arr.map((d) => `${d.id}|${d.type || 'video'}|${Boolean(d.featured)}|${d.title}|${d.tag}|${d.modifiedAt}|${d.sizeMB}`).join(';');
           if (sig(data) !== sig(VIDEOS)) renderAll(data);
         }
       })
@@ -1274,15 +1421,17 @@
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     const copyLinkLabel = document.getElementById('copyLinkLabel');
     copyLinkBtn.addEventListener('click', async () => {
-      const shareUrl = `${location.origin}${location.pathname}#${currentId}`;
+      const shareUrl = currentItem && currentItem.isHtml
+        ? new URL(currentItem.targetUrl, location.href).href
+        : `${location.origin}${location.pathname}#${currentId}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        copyLinkLabel.textContent = '已复制链接';
+        copyLinkLabel.textContent = '已复制直达链接';
       } catch {
         copyLinkLabel.textContent = shareUrl;
       }
       setTimeout(() => {
-        copyLinkLabel.textContent = '复制当前视频定位链接';
+        copyLinkLabel.textContent = '复制直达链接';
       }, 1800);
     });
 
