@@ -874,21 +874,21 @@
     const FALLBACK_VIDEOS = [
       {
         id: "00-wedding-2027-orig-249-ai60fps",
-        title: "陈明钧 囍 刘付晓媚 · 2027 抖音原版 2:49 1:1 复刻 (原片AI超清60帧)",
-        tag: "婚礼大屏终版 · 原片AI超清60帧",
+        title: "陈明钧 囍 刘付晓媚 · 2027 抖音原版 2:49 无水印原片替换版 (AI超清60帧)",
+        tag: "婚礼大屏最新版 · 30镜原片直替零模糊块",
         featured: true,
         originalName: "陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4",
         project: "MyWork\\wedding-mingjun-xiaomei\\output",
         videoUrl: "videos/00-wedding-2027-orig-249-ai60fps.mp4",
         posterUrl: "posters/00-wedding-2027-orig-249-ai60fps.jpg",
-        sizeMB: 37.30,
+        sizeMB: 37.57,
         durationSec: 168.93,
         width: 1920,
         height: 1080,
         fps: 60,
         videoCodec: "H264",
         audioCodec: "AAC",
-        modifiedAt: "2026-12-24 11:04"
+        modifiedAt: "2026-12-24 19:17"
       },
       {
         id: "01-muse-flow-3d-preview",
@@ -1068,9 +1068,13 @@
       heroVideo.width = videoObj.width || 1920;
       heroVideo.height = videoObj.height || 1080;
 
-      if (!heroVideo.getAttribute('src')?.endsWith(videoObj.videoUrl)) {
-        heroVideo.poster = videoObj.posterUrl;
-        heroVideo.src = videoObj.videoUrl;
+      const ver = encodeURIComponent(videoObj.modifiedAt || 'v18');
+      const bustedVideoUrl = `${videoObj.videoUrl}${videoObj.videoUrl.includes('?') ? '&' : '?'}v=${ver}`;
+      const bustedPosterUrl = `${videoObj.posterUrl}${videoObj.posterUrl.includes('?') ? '&' : '?'}v=${ver}`;
+
+      if (!heroVideo.getAttribute('src')?.endsWith(bustedVideoUrl)) {
+        heroVideo.poster = bustedPosterUrl;
+        heroVideo.src = bustedVideoUrl;
         heroVideo.load();
       }
       heroVideo.playbackRate = currentRate;
@@ -1200,8 +1204,8 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length) {
-          const sameIds = data.map((d) => d.id).join(',') === VIDEOS.map((v) => v.id).join(',');
-          if (!sameIds) renderAll(data);
+          const sig = (arr) => arr.map((d) => `${d.id}|${d.title}|${d.tag}|${d.modifiedAt}|${d.sizeMB}`).join(';');
+          if (sig(data) !== sig(VIDEOS)) renderAll(data);
         }
       })
       .catch(() => {});
