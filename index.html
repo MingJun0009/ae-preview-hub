@@ -9,7 +9,7 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') || 'light dark';
     } catch (e) {}
   </script>
-  <title>AE 近期预览视频合集 · Muse Flow 3D &amp; MyWork</title>
+  <title>婚礼复刻置顶 &amp; AE 近期预览视频合集</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -223,7 +223,7 @@
     :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark { display: none; }
     :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light { display: inline-flex; }
 
-    /* Hero theater */
+    /* Hero theater (auto-adapts 16:9 widescreen vs 9:16 portrait) */
     .hero-theater {
       display: grid;
       grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
@@ -233,11 +233,19 @@
       align-items: start;
     }
 
+    .hero-theater.is-landscape {
+      grid-template-columns: minmax(0, 1.48fr) minmax(350px, 1fr);
+    }
+
     .stage-col {
       display: flex;
       flex-direction: column;
       gap: 14px;
       align-items: center;
+    }
+
+    .hero-theater.is-landscape .stage-col {
+      align-items: stretch;
     }
 
     .phone-stage {
@@ -250,6 +258,11 @@
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.12);
       position: relative;
+    }
+
+    .hero-theater.is-landscape .phone-stage {
+      max-width: none;
+      aspect-ratio: 16 / 9;
     }
 
     .phone-stage video {
@@ -271,6 +284,10 @@
       padding: 8px 12px;
       border-radius: 16px;
       background: var(--surface-subtle);
+    }
+
+    .hero-theater.is-landscape .player-toolbar {
+      max-width: none;
     }
 
     .speed-group {
@@ -567,6 +584,11 @@
       position: relative;
     }
 
+    .card-media.is-landscape {
+      aspect-ratio: 16 / 9;
+      max-height: none;
+    }
+
     .card-media video {
       width: 100%;
       height: 100%;
@@ -677,15 +699,16 @@
       border: 0;
     }
 
-    @media (max-width: 860px) {
-      .hero-theater {
+    @media (max-width: 960px) {
+      .hero-theater, .hero-theater.is-landscape {
         grid-template-columns: 1fr;
         padding: 18px;
       }
       .stage-col {
         align-items: stretch;
       }
-      .phone-stage, .player-toolbar {
+      .hero-theater:not(.is-landscape) .phone-stage,
+      .hero-theater:not(.is-landscape) .player-toolbar {
         max-width: 420px;
         margin: 0 auto;
       }
@@ -711,8 +734,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">AE 近期预览视频合集</h1>
-          <p class="brand-sub">优先展示 AE 3D Muse Flow 最新成片 · 公开直链免登录播放</p>
+          <h1 class="brand-title">视频预览中心 · 婚礼复刻置顶</h1>
+          <p class="brand-sub">置顶展示 2027 陈明钧 囍 刘付晓媚 抖音原版 2:49 原片 AI 超清 60 帧 · 公开直链免登录播放</p>
         </div>
       </div>
 
@@ -722,7 +745,7 @@
             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
             <path d="M10 9l5 3-5 3V9z"></path>
           </svg>
-          7 支视频 · 217.44 MB
+          <span id="navStatsText">8 支视频 · 254.74 MB</span>
         </span>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
           <span class="theme-opt-dark">
@@ -744,18 +767,18 @@
 
     <main>
       <!-- Featured Hero Theater -->
-      <section class="hero-theater glass-island" aria-label="主播放器">
+      <section class="hero-theater glass-island is-landscape" id="heroTheater" aria-label="主播放器">
         <div class="stage-col">
           <div class="phone-stage">
             <video
               id="heroVideo"
               controls
               playsinline
-              width="540"
-              height="960"
+              width="1920"
+              height="1080"
               preload="metadata"
-              poster="posters/01-muse-flow-3d-preview.jpg"
-              src="videos/01-muse-flow-3d-preview.mp4"
+              poster="posters/00-wedding-2027-orig-249-ai60fps.jpg"
+              src="videos/00-wedding-2027-orig-249-ai60fps.mp4"
             ></video>
           </div>
           <div class="player-toolbar">
@@ -771,25 +794,25 @@
 
         <div class="detail-col">
           <div class="badge-row">
-            <span class="tag-pill" id="heroTag">AE 3D Muse Flow · 今日最新</span>
-            <span class="tag-pill neutral" id="heroTime">2026-12-23 20:26</span>
+            <span class="tag-pill" id="heroTag">婚礼大屏终版 · 原片AI超清60帧</span>
+            <span class="tag-pill neutral" id="heroTime">2026-12-24 11:04</span>
           </div>
 
-          <h2 class="hero-title" id="heroTitle">Muse Flow 3D · AE 预览成片 (最新)</h2>
-          <p class="hero-filename" id="heroFilename">Muse_Flow_3D_Preview_1080x1920.mp4</p>
+          <h2 class="hero-title" id="heroTitle">陈明钧 囍 刘付晓媚 · 2027 抖音原版 2:49 1:1 复刻 (原片AI超清60帧)</h2>
+          <p class="hero-filename" id="heroFilename">陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4</p>
 
           <div class="meta-grid">
             <div class="meta-box">
               <div class="meta-label">文件大小</div>
-              <div class="meta-value" id="heroSize">29.53 MB</div>
+              <div class="meta-value" id="heroSize">37.30 MB</div>
             </div>
             <div class="meta-box">
               <div class="meta-label">视频时长</div>
-              <div class="meta-value" id="heroDur">40.00 秒</div>
+              <div class="meta-value" id="heroDur">168.93 秒</div>
             </div>
             <div class="meta-box">
               <div class="meta-label">分辨率与帧率</div>
-              <div class="meta-value" id="heroRes">1080 × 1920 · 30fps</div>
+              <div class="meta-value" id="heroRes">1920 × 1080 · 60fps</div>
             </div>
             <div class="meta-box">
               <div class="meta-label">视频 / 音频编码</div>
@@ -798,7 +821,7 @@
           </div>
 
           <div class="action-row">
-            <a class="primary-btn" id="heroDownload" href="videos/01-muse-flow-3d-preview.mp4" download="Muse_Flow_3D_Preview_1080x1920.mp4">
+            <a class="primary-btn" id="heroDownload" href="videos/00-wedding-2027-orig-249-ai60fps.mp4" download="陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -806,7 +829,7 @@
               </svg>
               下载当前原片
             </a>
-            <a class="secondary-btn" id="heroDirectLink" href="videos/01-muse-flow-3d-preview.mp4" target="_blank" rel="noopener">
+            <a class="secondary-btn" id="heroDirectLink" href="videos/00-wedding-2027-orig-249-ai60fps.mp4" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
@@ -825,8 +848,8 @@
 
           <div class="playlist-panel">
             <div class="playlist-heading">
-              <span>全部 AE 预览播放列表（点击切换主屏）</span>
-              <span>按生成时间倒序</span>
+              <span>全部预览播放列表（点击切换主屏）</span>
+              <span>置顶最新 · 按时间倒序</span>
             </div>
             <div class="playlist-list" id="playlistList"></div>
           </div>
@@ -835,7 +858,7 @@
 
       <!-- All Videos Grid -->
       <div class="section-head">
-        <h2>全部 7 支近期 AE 预览视频</h2>
+        <h2 id="gridHeading">全部 8 支预览视频</h2>
         <p>每张卡片均可直接点播；支持 H.264/AAC 原生流式播放与单文件直链下载</p>
       </div>
 
@@ -848,19 +871,36 @@
   </div>
 
   <script>
-    const VIDEOS = [
+    const FALLBACK_VIDEOS = [
+      {
+        id: "00-wedding-2027-orig-249-ai60fps",
+        title: "陈明钧 囍 刘付晓媚 · 2027 抖音原版 2:49 1:1 复刻 (原片AI超清60帧)",
+        tag: "婚礼大屏终版 · 原片AI超清60帧",
+        featured: true,
+        originalName: "陈明钧与刘付晓媚_2027抖音原版1比1复刻_原片AI超清60帧.mp4",
+        project: "MyWork\\wedding-mingjun-xiaomei\\output",
+        videoUrl: "videos/00-wedding-2027-orig-249-ai60fps.mp4",
+        posterUrl: "posters/00-wedding-2027-orig-249-ai60fps.jpg",
+        sizeMB: 37.30,
+        durationSec: 168.93,
+        width: 1920,
+        height: 1080,
+        fps: 60,
+        videoCodec: "H264",
+        audioCodec: "AAC",
+        modifiedAt: "2026-12-24 11:04"
+      },
       {
         id: "01-muse-flow-3d-preview",
         title: "Muse Flow 3D · AE 预览成片 (最新)",
         tag: "AE 3D Muse Flow · 今日最新",
-        featured: true,
+        featured: false,
         originalName: "Muse_Flow_3D_Preview_1080x1920.mp4",
         project: "E:\\2026\\12月份\\12.23\\Muse Flow 3D\\output",
         videoUrl: "videos/01-muse-flow-3d-preview.mp4",
         posterUrl: "posters/01-muse-flow-3d-preview.jpg",
-        sizeMB: "29.53 MB",
-        durationSec: "40.00 秒",
-        durShort: "00:40",
+        sizeMB: 29.53,
+        durationSec: 40.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -877,9 +917,8 @@
         project: "MyWork\\AE_方案D_暗夜赌局盲抽卡牌",
         videoUrl: "videos/02-plan-d-v2-casual-bright.mp4",
         posterUrl: "posters/02-plan-d-v2-casual-bright.jpg",
-        sizeMB: "32.93 MB",
-        durationSec: "18.00 秒",
-        durShort: "00:18",
+        sizeMB: 32.93,
+        durationSec: 18.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -896,9 +935,8 @@
         project: "MyWork\\AE_方案D_暗夜赌局盲抽卡牌",
         videoUrl: "videos/03-plan-d-v1-vip-mystery.mp4",
         posterUrl: "posters/03-plan-d-v1-vip-mystery.jpg",
-        sizeMB: "32.99 MB",
-        durationSec: "18.00 秒",
-        durShort: "00:18",
+        sizeMB: 32.99,
+        durationSec: 18.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -915,9 +953,8 @@
         project: "MyWork\\AE_方案C_爬塔卡牌",
         videoUrl: "videos/04-plan-c-v3-tower-battle.mp4",
         posterUrl: "posters/04-plan-c-v3-tower-battle.jpg",
-        sizeMB: "32.95 MB",
-        durationSec: "18.00 秒",
-        durShort: "00:18",
+        sizeMB: 32.95,
+        durationSec: 18.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -934,9 +971,8 @@
         project: "MyWork\\AE_方案C_爬塔卡牌",
         videoUrl: "videos/05-plan-c-v2-tower-battle.mp4",
         posterUrl: "posters/05-plan-c-v2-tower-battle.jpg",
-        sizeMB: "32.82 MB",
-        durationSec: "18.00 秒",
-        durShort: "00:18",
+        sizeMB: 32.82,
+        durationSec: 18.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -953,9 +989,8 @@
         project: "MyWork\\AE_方案C_爬塔卡牌",
         videoUrl: "videos/06-plan-c-v1-veo.mp4",
         posterUrl: "posters/06-plan-c-v1-veo.jpg",
-        sizeMB: "29.09 MB",
-        durationSec: "16.00 秒",
-        durShort: "00:16",
+        sizeMB: 29.09,
+        durationSec: 16.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -972,9 +1007,8 @@
         project: "E:\\2025\\12月份\\12.30\\卡牌对战\\_AI_AE_考题1_新玩法验证",
         videoUrl: "videos/07-card-merge-ai-q1.mp4",
         posterUrl: "posters/07-card-merge-ai-q1.jpg",
-        sizeMB: "27.13 MB",
-        durationSec: "15.00 秒",
-        durShort: "00:15",
+        sizeMB: 27.13,
+        durationSec: 15.00,
         width: 1080,
         height: 1920,
         fps: 30,
@@ -984,6 +1018,22 @@
       }
     ];
 
+    function normalizeVideo(raw) {
+      const mbNum = typeof raw.sizeMB === 'number' ? raw.sizeMB : parseFloat(String(raw.sizeMB || '0'));
+      const durNum = typeof raw.durationSec === 'number' ? raw.durationSec : parseFloat(String(raw.durationSec || '0'));
+      const totalSec = Math.round(durNum);
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+      return {
+        ...raw,
+        sizeNum: mbNum,
+        sizeLabel: `${mbNum.toFixed(2)} MB`,
+        durLabel: `${durNum.toFixed(2)} 秒`,
+        durShort: `${mm}:${ss}`,
+      };
+    }
+
+    const heroTheater = document.getElementById('heroTheater');
     const heroVideo = document.getElementById('heroVideo');
     const heroTag = document.getElementById('heroTag');
     const heroTime = document.getElementById('heroTime');
@@ -997,7 +1047,10 @@
     const heroDirectLink = document.getElementById('heroDirectLink');
     const playlistList = document.getElementById('playlistList');
     const videoGrid = document.getElementById('videoGrid');
+    const navStatsText = document.getElementById('navStatsText');
+    const gridHeading = document.getElementById('gridHeading');
 
+    let VIDEOS = FALLBACK_VIDEOS.map(normalizeVideo);
     let currentId = VIDEOS[0].id;
     let currentRate = 1;
 
@@ -1010,6 +1063,11 @@
     function selectHero(videoObj, autoPlay = false) {
       currentId = videoObj.id;
       pauseOtherVideos(heroVideo);
+      const isLandscape = (videoObj.width || 0) > (videoObj.height || 0);
+      heroTheater.classList.toggle('is-landscape', isLandscape);
+      heroVideo.width = videoObj.width || 1920;
+      heroVideo.height = videoObj.height || 1080;
+
       if (!heroVideo.getAttribute('src')?.endsWith(videoObj.videoUrl)) {
         heroVideo.poster = videoObj.posterUrl;
         heroVideo.src = videoObj.videoUrl;
@@ -1020,8 +1078,8 @@
       heroTime.textContent = videoObj.modifiedAt;
       heroTitle.textContent = videoObj.title;
       heroFilename.textContent = videoObj.originalName;
-      heroSize.textContent = videoObj.sizeMB;
-      heroDur.textContent = videoObj.durationSec;
+      heroSize.textContent = videoObj.sizeLabel;
+      heroDur.textContent = videoObj.durLabel;
       heroRes.textContent = `${videoObj.width} × ${videoObj.height} · ${videoObj.fps}fps`;
       heroCodec.textContent = `${videoObj.videoCodec} / ${videoObj.audioCodec}`;
       heroDownload.href = videoObj.videoUrl;
@@ -1041,79 +1099,112 @@
       }
     }
 
-    // Build playlist & grid
-    VIDEOS.forEach((v, idx) => {
-      const itemBtn = document.createElement('button');
-      itemBtn.type = 'button';
-      itemBtn.className = 'playlist-item' + (idx === 0 ? ' active' : '');
-      itemBtn.dataset.id = v.id;
-      itemBtn.innerHTML = `
-        <img class="playlist-thumb" src="${v.posterUrl}" alt="${v.title}" width="44" height="62" loading="${idx === 0 ? 'eager' : 'lazy'}">
-        <div class="playlist-info">
-          <div class="playlist-title">${v.title}</div>
-          <div class="playlist-meta">${v.sizeMB} · ${v.modifiedAt}</div>
-        </div>
-        <span class="playlist-dur">${v.durShort}</span>
-      `;
-      itemBtn.addEventListener('click', () => {
-        selectHero(v, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      playlistList.appendChild(itemBtn);
+    function renderAll(list) {
+      VIDEOS = list.map(normalizeVideo);
+      // Keep featured item first if present
+      const featIdx = VIDEOS.findIndex((v) => v.featured);
+      if (featIdx > 0) {
+        const [feat] = VIDEOS.splice(featIdx, 1);
+        VIDEOS.unshift(feat);
+      }
+      const totalMB = VIDEOS.reduce((s, v) => s + (v.sizeNum || 0), 0);
+      if (navStatsText) navStatsText.textContent = `${VIDEOS.length} 支视频 · ${totalMB.toFixed(2)} MB`;
+      if (gridHeading) gridHeading.textContent = `全部 ${VIDEOS.length} 支预览视频`;
 
-      const card = document.createElement('article');
-      card.className = 'video-card glass-island';
-      card.id = `card-${v.id}`;
-      card.innerHTML = `
-        <div class="card-media">
-          <video
-            controls
-            playsinline
-            loading="lazy"
-            preload="none"
-            width="540"
-            height="960"
-            poster="${v.posterUrl}"
-            src="${v.videoUrl}"
-          ></video>
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="tag-pill ${v.featured ? '' : 'neutral'}">${v.tag}</span>
-            <span class="spec-pill">${v.modifiedAt}</span>
+      playlistList.innerHTML = '';
+      videoGrid.innerHTML = '';
+
+      VIDEOS.forEach((v, idx) => {
+        const isLandscape = (v.width || 0) > (v.height || 0);
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = 'playlist-item' + (idx === 0 ? ' active' : '');
+        itemBtn.dataset.id = v.id;
+        itemBtn.innerHTML = `
+          <img class="playlist-thumb" src="${v.posterUrl}" alt="${v.title}" width="44" height="62" loading="${idx === 0 ? 'eager' : 'lazy'}">
+          <div class="playlist-info">
+            <div class="playlist-title">${v.title}</div>
+            <div class="playlist-meta">${v.sizeLabel} · ${v.modifiedAt}</div>
           </div>
-          <h3 class="card-title">${v.title}</h3>
-          <p class="card-file">${v.originalName}</p>
-          <div class="card-specs">
-            <span class="spec-pill">${v.sizeMB}</span>
-            <span class="spec-pill">${v.durationSec}</span>
-            <span class="spec-pill">${v.width}×${v.height}</span>
-            <span class="spec-pill">${v.fps}fps</span>
+          <span class="playlist-dur">${v.durShort}</span>
+        `;
+        itemBtn.addEventListener('click', () => {
+          selectHero(v, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        playlistList.appendChild(itemBtn);
+
+        const card = document.createElement('article');
+        card.className = 'video-card glass-island';
+        card.id = `card-${v.id}`;
+        card.innerHTML = `
+          <div class="card-media ${isLandscape ? 'is-landscape' : ''}">
+            <video
+              controls
+              playsinline
+              loading="lazy"
+              preload="none"
+              width="${v.width || 1080}"
+              height="${v.height || 1920}"
+              poster="${v.posterUrl}"
+              src="${v.videoUrl}"
+            ></video>
           </div>
-          <div class="card-actions">
-            <button type="button" class="card-btn primary" data-focus="${v.id}">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-              在主屏播放
-            </button>
-            <a class="card-btn" href="${v.videoUrl}" download="${v.originalName}">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              下载原片
-            </a>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="tag-pill ${v.featured ? '' : 'neutral'}">${v.tag}</span>
+              <span class="spec-pill">${v.modifiedAt}</span>
+            </div>
+            <h3 class="card-title">${v.title}</h3>
+            <p class="card-file">${v.originalName}</p>
+            <div class="card-specs">
+              <span class="spec-pill">${v.sizeLabel}</span>
+              <span class="spec-pill">${v.durLabel}</span>
+              <span class="spec-pill">${v.width}×${v.height}</span>
+              <span class="spec-pill">${v.fps}fps</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn primary" data-focus="${v.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                在主屏播放
+              </button>
+              <a class="card-btn" href="${v.videoUrl}" download="${v.originalName}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                下载原片
+              </a>
+            </div>
           </div>
-        </div>
-      `;
-      card.querySelector('[data-focus]').addEventListener('click', () => {
-        selectHero(v, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        `;
+        card.querySelector('[data-focus]').addEventListener('click', () => {
+          selectHero(v, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        videoGrid.appendChild(card);
       });
-      videoGrid.appendChild(card);
-    });
+
+      const targetId = location.hash ? location.hash.slice(1) : VIDEOS[0].id;
+      const found = VIDEOS.find((v) => v.id === targetId) || VIDEOS[0];
+      selectHero(found, false);
+    }
+
+    renderAll(FALLBACK_VIDEOS);
+
+    // Live sync with manifest.json so future updates appear automatically without editing HTML
+    fetch(`manifest.json?v=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length) {
+          const sameIds = data.map((d) => d.id).join(',') === VIDEOS.map((v) => v.id).join(',');
+          if (!sameIds) renderAll(data);
+        }
+      })
+      .catch(() => {});
 
     // Exclusive playback across all video elements
     document.addEventListener('play', (ev) => {
@@ -1179,12 +1270,13 @@
       }
     });
 
-    // Respect URL hash on load
-    if (location.hash) {
-      const targetId = location.hash.slice(1);
-      const found = VIDEOS.find((v) => v.id === targetId);
-      if (found) selectHero(found, false);
-    }
+    // Hash changes handled inside renderAll() & live hashchange
+    window.addEventListener('hashchange', () => {
+      if (location.hash) {
+        const found = VIDEOS.find((v) => v.id === location.hash.slice(1));
+        if (found) selectHero(found, false);
+      }
+    });
   </script>
 </body>
 </html>
