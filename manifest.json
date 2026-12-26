@@ -19,6 +19,25 @@
     "modifiedAt": "2026-12-25 01:15"
   },
   {
+    "id": "00-douyin-squishy-15s-demo",
+    "title": "软萌捏捏乐（蜜桃大福）· 15秒抖音试玩成片（1080×1920 60fps）",
+    "tag": "抖音15秒试玩成片 · 1080×1920·60fps·100下冲刺",
+    "featured": false,
+    "originalName": "douyin-squishy-15s-demo.mp4",
+    "project": "scratch\\douyin-station-squishy",
+    "videoUrl": "videos/00-douyin-squishy-15s-demo.mp4",
+    "posterUrl": "posters/00-douyin-squishy-15s-demo.jpg",
+    "sizeBytes": 14955710,
+    "sizeMB": 14.26,
+    "durationSec": 15.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "videoCodec": "H264",
+    "audioCodec": "AAC",
+    "modifiedAt": "2026-12-26 15:18"
+  },
+  {
     "id": "00-douyin-squishy-game",
     "type": "html",
     "title": "轻趣小站 · 软萌捏捏乐（抖音小站风单文件 HTML 小游戏）",
